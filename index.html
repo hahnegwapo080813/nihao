@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Invitation 🍖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(145deg, #fff1e8, #ffe0d5, #fff5df);
+  overflow: hidden;
+  color: #543b32;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 30px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 18px 55px rgba(120,65,40,.13);
+  position: relative;
+  z-index: 2;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #fff0e8;
+  color: #bd684c;
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.grill {
+  font-size: 85px;
+  margin: 23px 0 12px;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 13px;
+  color: #603d32;
+}
+
+h1 span { color: #e17b58; }
+
+.description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #8a7168;
+  margin-bottom: 24px;
+}
+
+.question {
+  background: #fff5ef;
+  border: 1px dashed #efb69e;
+  border-radius: 18px;
+  padding: 18px 12px;
+  margin-bottom: 23px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+button:active { transform: scale(.97); }
+
+.yes {
+  background: #e78360;
+  color: white;
+  box-shadow: 0 6px 0 #c96546;
+}
+
+.yes:hover {
+  background: #d96e4e;
+  transform: translateY(-2px);
+}
+
+.later {
+  background: #f6eee9;
+  color: #92766a;
+  position: relative;
+  z-index: 5;
+  touch-action: manipulation;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #b39a8f;
+  font-size: 11px;
+}
+
+.result {
+  display: none;
+  animation: appear .6s ease;
+}
+
+.result .big {
+  font-size: 65px;
+  margin: 18px 0;
+}
+
+.result h2 {
+  font-size: 27px;
+  color: #d87553;
+  margin-bottom: 13px;
+}
+
+.result p {
+  line-height: 1.8;
+  color: #80685f;
+  font-size: 14px;
+}
+
+.small-note {
+  font-size: 12px;
+  margin-top: 17px;
+  color: #b08b7b;
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="invitation">
+
+    <div class="eyebrow">A SPECIAL INVITATION FOR YOU ♡</div>
+
+    <div class="grill">🍖</div>
+
+    <h1>Heyyy <span>Lhots!</span></h1>
+
+    <p class="description">
+      I have a very important question to ask you.
+      And no, it's not a difficult one HAHAHA.
+    </p>
+
+    <div class="question">
+      Wanna eat Samgyupsal with me today? 🥢
+    </div>
+
+    <div class="buttons">
+
+      <button class="yes" onclick="sayYes()">
+        YESSS, LET'S GO! 🥩
+      </button>
+
+      <button class="later" id="noButton">
+        Maybe another day hehe
+      </button>
+
+    </div>
+
+    <p class="small-note">
+      No pressure, promise. Just thought it'd be nice! 🤍
+    </p>
+
+  </div>
+
+  <div class="result" id="yesResult">
+    <div class="big">🥳🍖🥢</div>
+    <h2>YAYYYYY!</h2>
+    <p>
+      HAHAHA I was hoping you'd say yes!
+      <br><br>
+      Now we just need to decide what time.
+      <br>
+      Prepare your appetite, Lhots! 😂
+    </p>
+    <div class="small-note">Unlimited meat incoming...</div>
+  </div>
+
+  <div class="result" id="laterResult">
+    <div class="big">🥹🌷</div>
+    <h2>No worries!</h2>
+    <p>
+      Maybe another time then!
+      <br><br>
+      Hope you have a lovely day, Lhots.
+      Take care always! 🤍
+    </p>
+  </div>
+
+  <div class="footer">
+    MADE WITH A LITTLE BIT OF COURAGE AND A LOT OF HUNGER.
+  </div>
+
+</div>
+
+<script>
+const noButton = document.getElementById("noButton");
+
+function dodgeButton() {
+  const rect = noButton.getBoundingClientRect();
+
+  const maxX = Math.max(0, window.innerWidth - rect.width - 20);
+  const maxY = Math.max(0, window.innerHeight - rect.height - 20);
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noButton.style.position = "fixed";
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+}
+
+noButton.addEventListener("mouseenter", dodgeButton);
+noButton.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  dodgeButton();
+}, { passive: false });
+
+noButton.addEventListener("click", function(e) {
+  e.preventDefault();
+  dodgeButton();
+});
+
+function sayYes() {
+  document.getElementById("invitation").style.display = "none";
+  document.getElementById("yesResult").style.display = "block";
+  celebrate();
+}
+
+function celebrate() {
+  const emojis = ["❤️", "🍖", "🥢", "✨", "🍡"];
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(() => {
+      const item = document.createElement("div");
+      item.className = "floating";
+      item.textContent = emojis[
+        Math.floor(Math.random() * emojis.length)
+      ];
+
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.top = "100vh";
+      item.style.fontSize = (18 + Math.random() * 20) + "px";
+
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 5000);
+    }, i * 100);
+  }
+}
+</script>
+
+</body>
+</html>
