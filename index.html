@@ -4,303 +4,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Invitation 🍖</title>
+<title>A Little Reminder For You 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
-
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(160deg, #f8e8d9, #f4dce0, #dcebdc);
+  color: #526b55;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 22px;
-  font-family: 'Quicksand', sans-serif;
-  background: linear-gradient(145deg, #fff1e8, #ffe0d5, #fff5df);
-  overflow: hidden;
-  color: #543b32;
+  padding: 25px;
 }
 
-.card {
+.stars span {
+  position: fixed;
+  color: white;
+  opacity: .7;
+  animation: float 6s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-25px) rotate(20deg); }
+}
+
+.container {
   width: 100%;
-  max-width: 430px;
-  padding: 35px 25px;
+  max-width: 440px;
   text-align: center;
-  border-radius: 30px;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 18px 55px rgba(120,65,40,.13);
   position: relative;
   z-index: 2;
-  animation: appear .8s ease;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+.flower {
+  font-size: 65px;
+  animation: sway 3s ease-in-out infinite;
+  margin-bottom: 12px;
 }
 
-.eyebrow {
-  display: inline-block;
-  background: #fff0e8;
-  color: #bd684c;
-  border-radius: 30px;
-  padding: 8px 15px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.grill {
-  font-size: 85px;
-  margin: 23px 0 12px;
-  animation: bounce 2s infinite ease-in-out;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-10px) rotate(3deg); }
+@keyframes sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
 }
 
 h1 {
-  font-size: 29px;
-  margin-bottom: 13px;
-  color: #603d32;
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: #547657;
+  margin-bottom: 12px;
 }
 
-h1 span { color: #e17b58; }
-
-.description {
+.subtitle {
   font-size: 14px;
   line-height: 1.8;
-  color: #8a7168;
-  margin-bottom: 24px;
+  color: #758575;
+  margin-bottom: 25px;
 }
 
-.question {
-  background: #fff5ef;
-  border: 1px dashed #efb69e;
-  border-radius: 18px;
-  padding: 18px 12px;
-  margin-bottom: 23px;
-  font-size: 17px;
-  font-weight: 700;
+.card {
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 25px;
+  padding: 27px 23px;
+  box-shadow: 0 15px 40px rgba(90,110,80,.12);
+  backdrop-filter: blur(10px);
 }
 
-.buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  position: relative;
+.envelope {
+  font-size: 65px;
+  cursor: pointer;
+  transition: transform .3s;
+  display: inline-block;
+}
+
+.envelope:hover {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.tap {
+  font-size: 12px;
+  color: #9aab91;
+  margin-top: 8px;
+}
+
+.message {
+  display: none;
+  margin-top: 24px;
+  animation: reveal .8s ease forwards;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #547657;
+  margin-bottom: 16px;
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 1.95;
+  color: #687b69;
+  margin-bottom: 13px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #739176;
+  margin-top: 20px;
 }
 
 button {
   border: none;
-  border-radius: 15px;
-  padding: 16px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-button:active { transform: scale(.97); }
-
-.yes {
-  background: #e78360;
+  background: #759579;
   color: white;
-  box-shadow: 0 6px 0 #c96546;
+  padding: 13px 21px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 17px;
+  transition: .3s;
 }
 
-.yes:hover {
-  background: #d96e4e;
-  transform: translateY(-2px);
+button:hover {
+  background: #59785e;
+  transform: translateY(-3px);
 }
 
-.later {
-  background: #f6eee9;
-  color: #92766a;
-  position: relative;
-  z-index: 5;
-  touch-action: manipulation;
+.extra {
+  display: none;
+  margin-top: 20px;
+  padding: 17px;
+  background: #f0f5ed;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  animation: reveal .5s ease;
 }
 
 .footer {
-  margin-top: 25px;
-  color: #b39a8f;
   font-size: 11px;
+  color: #879887;
+  margin-top: 22px;
 }
 
-.result {
-  display: none;
-  animation: appear .6s ease;
-}
-
-.result .big {
-  font-size: 65px;
-  margin: 18px 0;
-}
-
-.result h2 {
-  font-size: 27px;
-  color: #d87553;
-  margin-bottom: 13px;
-}
-
-.result p {
-  line-height: 1.8;
-  color: #80685f;
-  font-size: 14px;
-}
-
-.small-note {
-  font-size: 12px;
-  margin-top: 17px;
-  color: #b08b7b;
-}
-
-.floating {
+.petals {
   position: fixed;
+  top: -20px;
+  animation: fall linear forwards;
   pointer-events: none;
-  animation: floatUp 5s linear forwards;
-  z-index: 10;
+  z-index: 1;
 }
 
-@keyframes floatUp {
-  from { transform: translateY(0) rotate(0); opacity: 0; }
-  15% { opacity: .8; }
-  to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="stars" id="stars"></div>
 
-  <div id="invitation">
+<div class="container">
 
-    <div class="eyebrow">A SPECIAL INVITATION FOR YOU ♡</div>
+  <div class="flower">🌷</div>
 
-    <div class="grill">🍖</div>
+  <h1>A little something for you</h1>
 
-    <h1>Heyyy <span>Lhots!</span></h1>
+  <p class="subtitle">
+    Before your big day tomorrow, I just wanted to leave you a little reminder. 🤍
+  </p>
 
-    <p class="description">
-      I have a very important question to ask you.
-      And no, it's not a difficult one HAHAHA.
-    </p>
+  <div class="card">
 
-    <div class="question">
-      Wanna eat Samgyupsal with me today? 🥢
+    <div id="envelope" class="envelope" onclick="openLetter()">
+      💌
     </div>
 
-    <div class="buttons">
+    <p class="tap" id="tapText">Psst... tap the envelope</p>
 
-      <button class="yes" onclick="sayYes()">
-        YESSS, LET'S GO! 🥩
+    <div class="message" id="message">
+
+      <h2>GOOD LUCK TOMORROW!!</h2>
+
+      <p>
+        Hiii!! HAHAHAHA. Just wanted to wish you the best of luck on your exam tomorrow.
+      </p>
+
+      <p>
+        I know you've been preparing for this, and I hope you give yourself enough credit for all the effort you've put in.
+      </p>
+
+      <p>
+        Don't let your nerves get the best of you, okay? Take a deep breath, trust what you've learned, and just take it one question at a time.
+      </p>
+
+      <p>
+        Don't pressure yourself too much. You've done what you can to prepare, and now it's time to give it your best.
+      </p>
+
+      <p>
+        I genuinely believe in you, and I'll be rooting for you all the way!!
+      </p>
+
+      <p>
+        Get enough rest tonight, eat properly, and please take care of yourself.
+      </p>
+
+      <div class="signature">
+        You've got this! 🌷
+      </div>
+
+      <button onclick="showExtra()">
+        I need one more reminder 🤍
       </button>
 
-      <button class="later" id="noButton">
-        Maybe another day hehe
-      </button>
+      <div class="extra" id="extra">
+        Hey, one last thing...
+
+        <br><br>
+
+        No matter how tomorrow goes, don't forget to be proud of yourself for making it this far.
+
+        <br><br>
+
+        You're more capable than you sometimes give yourself credit for. Now go show that exam what you've got!! HAHAHAHA.
+
+        <br><br>
+
+        Rooting for you always. 🤍
+      </div>
 
     </div>
-
-    <p class="small-note">
-      No pressure, promise. Just thought it'd be nice! 🤍
-    </p>
-
   </div>
 
-  <div class="result" id="yesResult">
-    <div class="big">🥳🍖🥢</div>
-    <h2>YAYYYYY!</h2>
-    <p>
-      HAHAHA I was hoping you'd say yes!
-      <br><br>
-      Now we just need to decide what time.
-      <br>
-      Prepare your appetite, Lhots! 😂
-    </p>
-    <div class="small-note">Unlimited meat incoming...</div>
-  </div>
-
-  <div class="result" id="laterResult">
-    <div class="big">🥹🌷</div>
-    <h2>No worries!</h2>
-    <p>
-      Maybe another time then!
-      <br><br>
-      Hope you have a lovely day, Lhots.
-      Take care always! 🤍
-    </p>
-  </div>
-
-  <div class="footer">
-    MADE WITH A LITTLE BIT OF COURAGE AND A LOT OF HUNGER.
-  </div>
+  <p class="footer">
+    Made with a little thought and lots of good wishes ♡
+  </p>
 
 </div>
 
 <script>
-const noButton = document.getElementById("noButton");
+const stars = document.getElementById("stars");
 
-function dodgeButton() {
-  const rect = noButton.getBoundingClientRect();
-
-  const maxX = Math.max(0, window.innerWidth - rect.width - 20);
-  const maxY = Math.max(0, window.innerHeight - rect.height - 20);
-
-  const x = Math.random() * maxX;
-  const y = Math.random() * maxY;
-
-  noButton.style.position = "fixed";
-  noButton.style.left = x + "px";
-  noButton.style.top = y + "px";
+for (let i = 0; i < 25; i++) {
+  const star = document.createElement("span");
+  star.innerHTML = "✧";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (12 + Math.random() * 15) + "px";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  stars.appendChild(star);
 }
 
-noButton.addEventListener("mouseenter", dodgeButton);
-noButton.addEventListener("touchstart", function(e) {
-  e.preventDefault();
-  dodgeButton();
-}, { passive: false });
-
-noButton.addEventListener("click", function(e) {
-  e.preventDefault();
-  dodgeButton();
-});
-
-function sayYes() {
-  document.getElementById("invitation").style.display = "none";
-  document.getElementById("yesResult").style.display = "block";
-  celebrate();
+function openLetter() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("tapText").style.display = "none";
+  document.getElementById("envelope").innerHTML = "💌";
+  document.getElementById("envelope").style.pointerEvents = "none";
+  createPetals();
 }
 
-function celebrate() {
-  const emojis = ["❤️", "🍖", "🥢", "✨", "🍡"];
+function showExtra() {
+  const extra = document.getElementById("extra");
+  extra.style.display = "block";
+  createPetals();
+}
 
-  for (let i = 0; i < 35; i++) {
-    setTimeout(() => {
-      const item = document.createElement("div");
-      item.className = "floating";
-      item.textContent = emojis[
-        Math.floor(Math.random() * emojis.length)
-      ];
+function createPetals() {
+  const flowers = ["🌸", "🌷", "✿", "🌼"];
 
-      item.style.left = Math.random() * 100 + "vw";
-      item.style.top = "100vh";
-      item.style.fontSize = (18 + Math.random() * 20) + "px";
+  for (let i = 0; i < 15; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petals";
+    petal.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (4 + Math.random() * 4) + "s";
+    petal.style.fontSize = (15 + Math.random() * 15) + "px";
+    document.body.appendChild(petal);
 
-      document.body.appendChild(item);
-      setTimeout(() => item.remove(), 5000);
-    }, i * 100);
+    setTimeout(() => petal.remove(), 8500);
   }
 }
 </script>
